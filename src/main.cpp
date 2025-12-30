@@ -1,8 +1,6 @@
 #include<Arduino.h>
 #include "esp_camera.h"
 #include <WiFi.h>
-#include <HardwareSerial.h>
-
 
 // 보드 선택(핀맵) - 본인 프로젝트의 board_config.h 사용
 #include "board_config.h"
@@ -14,14 +12,8 @@
 const char *ssid = "ESP32CAM_AP";
 const char *password = "12345678";
 
-// ===========================
-// UART 설정
-// ===========================
-static const int UART_BAUD = 115200;
-static const int UART_TX_PIN = 14; // 연결 핀은 보드/배선에 맞게 조정
-static const int UART_RX_PIN = 15;
+static const int TEMP_PIN = 13;
 
-HardwareSerial UartToEsp(1);  // UART1
 
 
 // 튜닝 파라미터
@@ -181,9 +173,8 @@ void setup() {
   Serial.begin(115200);
   Serial.setDebugOutput(true);
   Serial.println();
+  pinMode(TEMP_PIN,OUTPUT);
 
-  // UART1 시작
-  UartToEsp.begin(UART_BAUD, SERIAL_8N1, UART_RX_PIN, UART_TX_PIN);
 
   camera_config_t config;
   config.ledc_channel = LEDC_CHANNEL_0;
@@ -294,8 +285,8 @@ void loop() {
   if (stable != lastSent) {
   lastSent = stable;
 
-  if (stable == 'R') UartToEsp.println("R");
-  else UartToEsp.println("N");
+  if (stable == 'R') digitalWrite(TEMP_PIN,HIGH);
+  else digitalWrite(TEMP_PIN,LOW);
 }
   delay(200);
 }
