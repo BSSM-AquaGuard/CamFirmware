@@ -142,13 +142,13 @@ static char classify_color(uint8_t r, uint8_t g, uint8_t b) {
 static char vote_buf[VOTE_N];
 static int  vote_idx = 0;
 static bool vote_inited = false;
-
+ 
 static char stable_vote(char c) {
   if (!vote_inited) {
     for (int i = 0; i < VOTE_N; i++) vote_buf[i] = 'N';
     vote_inited = true;
   }
-
+  
   vote_buf[vote_idx] = c;
   vote_idx = (vote_idx + 1) % VOTE_N;
 

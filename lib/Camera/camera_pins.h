@@ -332,7 +332,7 @@
 #define VSYNC_GPIO_NUM 6
 #define HREF_GPIO_NUM  42
 #define PCLK_GPIO_NUM  5
-
+  
 #else
 #error "Camera model not selected"
 #endif

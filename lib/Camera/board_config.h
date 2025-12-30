@@ -7,7 +7,7 @@
 //            Partial images will be transmitted if image exceeds buffer size
 //
 //            You must select partition scheme from the board menu that has at least 3MB APP space.
-
+ 
 // ===================
 // Select camera model
 // ===================

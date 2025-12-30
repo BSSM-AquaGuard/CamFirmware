@@ -229,7 +229,7 @@ static esp_err_t stream_handler(httpd_req_t *req) {
 #if defined(LED_GPIO_NUM)
   isStreaming = true;
   enable_led(true);
-#endif
+#endif 
 
   while (true) {
     fb = esp_camera_fb_get();
