@@ -1,6 +1,8 @@
+#include<Arduino.h>
 #include "esp_camera.h"
 #include <WiFi.h>
 #include <HardwareSerial.h>
+
 
 // 보드 선택(핀맵) - 본인 프로젝트의 board_config.h 사용
 #include "board_config.h"
@@ -40,10 +42,10 @@ static const int VOTE_N = 7;
 
 // 4) 색 판정 파라미터(환경에 따라 조정)
 static const int MIN_BRIGHTNESS = 40; // 너무 어두우면 N
-static const int DOMINANCE      = 25; // 얼마나 우세해야 R/G/B로 인정할지
+static const int DOMINANCE      = 20; // 얼마나 우세해야 R/G/B로 인정할지
 // 채널 보정: G를 낮추고 B를 살림(색상 오판 줄이기 용도)
-static const float G_GAIN = 0.85f;
-static const float B_GAIN = 1.10f;
+static const float G_GAIN = 1.10f;
+static const float B_GAIN = 1.00f;
 
 // 5) AWB(자동 화밸) 워밍업 시간(ms) 후 고정
 static const uint32_t AWB_WARMUP_MS = 1200;
@@ -255,6 +257,8 @@ void setup() {
 }
 
 void loop() {
+    static char lastSent = 'X';
+
   camera_fb_t *fb = esp_camera_fb_get();
   if (!fb) {
     Serial.println("Camera capture failed");
@@ -287,8 +291,11 @@ void loop() {
   Serial.printf("RGB(%u,%u,%u) raw=%c stable=%c\n", r, g, b, raw, stable);
 
   // UART로 전송(원하면 stable만 보내는 게 일반적으로 더 좋습니다)
-  // UartToEsp.write(stable);
-  // UartToEsp.write('\n');
+  if (stable != lastSent) {
+  lastSent = stable;
 
+  if (stable == 'R') UartToEsp.println("R");
+  else UartToEsp.println("N");
+}
   delay(200);
 }
